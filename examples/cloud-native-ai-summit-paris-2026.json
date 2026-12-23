@@ -1,0 +1,168 @@
+{
+  "title": {
+    "en": "Booth volunteers",
+    "fr": "Bénévoles du stand"
+  },
+  "subtitle": {
+    "en": "Cloud Native AI Summit · CNIT Forest, Paris · Dec 1–3, 2026",
+    "fr": "Cloud Native AI Summit · CNIT Forest, Paris · 1–3 déc. 2026"
+  },
+  "organizer": "Ahlem",
+  "communities": [
+    {
+      "id": "wibd",
+      "name": "Women in Big Data Paris",
+      "short": "Women in Big Data",
+      "color": "#c2185b"
+    },
+    {
+      "id": "mf",
+      "name": "Merge Forward",
+      "color": "#43439d"
+    },
+    {
+      "id": "both",
+      "name": {
+        "en": "Both (WiBD + MF)",
+        "fr": "Les deux (WiBD + MF)"
+      },
+      "short": "WiBD + MF",
+      "color": "#822a77"
+    }
+  ],
+  "slotTypes": {
+    "setup": {
+      "label": {
+        "en": "Setup",
+        "fr": "Installation"
+      },
+      "volunteers": 1
+    },
+    "doors": {
+      "label": {
+        "en": "★ Doors open · busy",
+        "fr": "★ Ouverture · affluence"
+      },
+      "volunteers": 3
+    },
+    "lunch": {
+      "label": {
+        "en": "★ Lunch break · busy",
+        "fr": "★ Pause déjeuner · affluence"
+      },
+      "volunteers": 3
+    },
+    "close": {
+      "label": {
+        "en": "Wrap-up & pack",
+        "fr": "Fin & rangement"
+      },
+      "volunteers": 2
+    },
+    "open": {
+      "label": {
+        "en": "At the booth",
+        "fr": "Sur le stand"
+      },
+      "volunteers": 2
+    }
+  },
+  "slots": [
+    { "from": "08:00", "to": "09:30", "type": "doors" },
+    { "from": "09:30", "to": "11:00", "type": "open" },
+    { "from": "11:00", "to": "12:30", "type": "open" },
+    { "from": "12:30", "to": "14:00", "type": "lunch" },
+    { "from": "14:00", "to": "15:30", "type": "open" },
+    { "from": "15:30", "to": "17:00", "type": "open" },
+    { "from": "17:00", "to": "18:00", "type": "close" }
+  ],
+  "days": [
+    {
+      "date": "2026-12-01",
+      "slots": [
+        { "from": "07:30", "to": "08:00", "type": "setup" },
+        { "from": "08:00", "to": "09:30", "type": "doors" },
+        { "from": "09:30", "to": "11:00", "type": "open" },
+        { "from": "11:00", "to": "12:30", "type": "open" },
+        { "from": "12:30", "to": "14:00", "type": "lunch" },
+        { "from": "14:00", "to": "15:30", "type": "open" },
+        { "from": "15:30", "to": "17:00", "type": "open" },
+        { "from": "17:00", "to": "18:00", "type": "close" }
+      ]
+    },
+    {
+      "date": "2026-12-02"
+    },
+    {
+      "date": "2026-12-03"
+    }
+  ],
+  "info": [
+    {
+      "title": {
+        "en": "Where",
+        "fr": "Où"
+      },
+      "text": {
+        "en": [
+          "**CNIT Forest**, 2 Place de la Défense, 92092 Puteaux (Paris La Défense).",
+          "Getting there: RER A, Metro line 1 or Tram T2, stop **La Défense**."
+        ],
+        "fr": [
+          "**CNIT Forest**, 2 Place de la Défense, 92092 Puteaux (Paris La Défense).",
+          "Accès : RER A, métro 1 ou tram T2, arrêt **La Défense**."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Hours",
+        "fr": "Horaires"
+      },
+      "text": {
+        "en": [
+          "- Doors open at **8:00** each day.",
+          "- Dec 1: setup from 7:30."
+        ],
+        "fr": [
+          "- Ouverture des portes à **8h** chaque jour.",
+          "- 1er déc. : installation dès 7h30."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Our space",
+        "fr": "Notre espace"
+      },
+      "text": {
+        "en": [
+          "A **shared community table** for Women in Big Data Paris and Merge Forward (CNCF)."
+        ],
+        "fr": [
+          "Une **table communautaire partagée** entre Women in Big Data Paris et Merge Forward (CNCF)."
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "At the booth",
+        "fr": "Sur le stand"
+      },
+      "text": {
+        "en": [
+          "- Arrive 10–15 min before your slot.",
+          "- Stand in front of the table, smile, say hello first.",
+          "- Explain each community in one sentence, then hand out stickers.",
+          "- Keep the table tidy, and tell the next person what happened."
+        ],
+        "fr": [
+          "- Arrive 10–15 min avant ton créneau.",
+          "- Tiens-toi devant la table, souris, dis bonjour en premier.",
+          "- Présente chaque communauté en une phrase, puis donne des stickers.",
+          "- Garde la table rangée et fais le point avec la personne suivante."
+        ]
+      }
+    }
+  ]
+}

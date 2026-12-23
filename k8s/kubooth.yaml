@@ -32,6 +32,7 @@ spec:
       containers:
         - name: kubooth
           image: CHANGE-ME/registry/kubooth:1.0
+          env: [{ name: TRUST_PROXY, value: "true" }]
           ports: [{ containerPort: 8080 }]
           envFrom: [{ secretRef: { name: kukubooth-admin } }]
           volumeMounts: [{ name: data, mountPath: /data }]

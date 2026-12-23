@@ -1,5 +1,5 @@
 # Kubernetes deployment with NO image to build: the code is mounted from a ConfigMap.
-# First (once the namespace exists): kubectl -n kubooth create configmap kubooth-app --from-file=server.js --from-file=index.html=public/index.html
+# First (once the namespace exists): kubectl -n kubooth create configmap kubooth-app --from-file=server.js --from-file=event.json --from-file=index.html=public/index.html
 # Before applying, set your own token and domain.
 # Prerequisites: ingress-nginx and cert-manager with a ClusterIssuer named "letsencrypt".
 apiVersion: v1
@@ -36,12 +36,13 @@ spec:
           image: node:22-alpine
           workingDir: /app
           command: ["node", "server.js"]
-          env: [{ name: DATA_DIR, value: /data }, { name: PORT, value: "8080" }]
+          env: [{ name: DATA_DIR, value: /data }, { name: PORT, value: "8080" }, { name: TRUST_PROXY, value: "true" }]
           ports: [{ containerPort: 8080 }]
           envFrom: [{ secretRef: { name: kukubooth-admin } }]
           volumeMounts:
             - { name: data, mountPath: /data }
             - { name: app, mountPath: /app/server.js, subPath: server.js }
+            - { name: app, mountPath: /app/event.json, subPath: event.json }
             - { name: app, mountPath: /app/public/index.html, subPath: index.html }
           readinessProbe: { httpGet: { path: /healthz, port: 8080 } }
           livenessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 30 }

@@ -1,0 +1,125 @@
+{
+  "title": {
+    "en": "Booth volunteers",
+    "fr": "Bénévoles du stand"
+  },
+  "subtitle": {
+    "en": "Example Community Day · Your venue, Your city",
+    "fr": "Example Community Day · Ton lieu, ta ville"
+  },
+  "organizer": "the organizer",
+  "communities": [
+    {
+      "id": "community-a",
+      "name": "Community A",
+      "color": "#c2185b"
+    },
+    {
+      "id": "community-b",
+      "name": "Community B",
+      "color": "#43439d"
+    }
+  ],
+  "slotTypes": {
+    "setup": {
+      "label": {
+        "en": "Setup",
+        "fr": "Installation"
+      },
+      "volunteers": 1
+    },
+    "doors": {
+      "label": {
+        "en": "★ Doors open · busy",
+        "fr": "★ Ouverture · affluence"
+      },
+      "volunteers": 3
+    },
+    "lunch": {
+      "label": {
+        "en": "★ Lunch break · busy",
+        "fr": "★ Pause déjeuner · affluence"
+      },
+      "volunteers": 3
+    },
+    "close": {
+      "label": {
+        "en": "Wrap-up & pack",
+        "fr": "Fin & rangement"
+      },
+      "volunteers": 2
+    },
+    "open": {
+      "label": {
+        "en": "At the booth",
+        "fr": "Sur le stand"
+      },
+      "volunteers": 2
+    }
+  },
+  "slots": [
+    { "from": "08:00", "to": "09:30", "type": "doors" },
+    { "from": "09:30", "to": "11:00", "type": "open" },
+    { "from": "11:00", "to": "12:30", "type": "open" },
+    { "from": "12:30", "to": "14:00", "type": "lunch" },
+    { "from": "14:00", "to": "15:30", "type": "open" },
+    { "from": "15:30", "to": "17:00", "type": "open" },
+    { "from": "17:00", "to": "18:00", "type": "close" }
+  ],
+  "days": [
+    {
+      "date": "2027-06-01",
+      "slots": [
+        { "from": "07:30", "to": "08:00", "type": "setup" },
+        { "from": "08:00", "to": "09:30", "type": "doors" },
+        { "from": "09:30", "to": "11:00", "type": "open" },
+        { "from": "11:00", "to": "12:30", "type": "open" },
+        { "from": "12:30", "to": "14:00", "type": "lunch" },
+        { "from": "14:00", "to": "15:30", "type": "open" },
+        { "from": "15:30", "to": "17:00", "type": "open" },
+        { "from": "17:00", "to": "18:00", "type": "close" }
+      ]
+    },
+    {
+      "date": "2027-06-02"
+    }
+  ],
+  "info": [
+    {
+      "title": {
+        "en": "Where",
+        "fr": "Où"
+      },
+      "text": {
+        "en": [
+          "**Your venue**, street address, city.",
+          "Getting there: metro, bus, parking…"
+        ],
+        "fr": [
+          "**Ton lieu**, adresse, ville.",
+          "Accès : métro, bus, parking…"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "At the booth",
+        "fr": "Sur le stand"
+      },
+      "text": {
+        "en": [
+          "- Arrive 10–15 min before your slot.",
+          "- Stand in front of the table, smile, say hello first.",
+          "- Explain each community in one sentence, then hand out stickers.",
+          "- Keep the table tidy, and tell the next person what happened."
+        ],
+        "fr": [
+          "- Arrive 10–15 min avant ton créneau.",
+          "- Tiens-toi devant la table, souris, dis bonjour en premier.",
+          "- Présente chaque communauté en une phrase, puis donne des stickers.",
+          "- Garde la table rangée et fais le point avec la personne suivante."
+        ]
+      }
+    }
+  ]
+}

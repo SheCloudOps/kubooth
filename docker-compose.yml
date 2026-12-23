@@ -5,8 +5,10 @@ services:
     restart: unless-stopped
     environment:
       ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+      TRUST_PROXY: "true"
     volumes:
       - booth-data:/data
+      - ./event.json:/app/event.json:ro
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
