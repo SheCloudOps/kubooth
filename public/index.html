@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 Ahlem Jaouadi - SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booth volunteers · Dec 1–3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, practical sign-up sheet for community volunteers, phone first
+   IDEA: a printed conference shift roster pinned behind the booth
+   PICTURE: the roster itself: day tabs, big hanging times, who is on each slot
+   COLOUR/TYPE: deep indigo band, day hues teal / orange / blue (same as the Sheet), Outfit
+   LAYOUT: one column, sticky action bar at the bottom when slots are picked */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3fb,#121226);--card:light-dark(#fff,#1d1d36);--ink:light-dark(#17163a,#ecebfa);--soft:light-dark(#5d5b7d,#aaa8cb);--line:light-dark(#e2e0f0,#2f2e50);
+--brand:#33287f;--brand2:#4b3db0;--accent:light-dark(#d23f68,#ff7d9c);
+--d1:light-dark(#0f8b8d,#3cc3c5);--d2:light-dark(#c8661a,#f4a259);--d3:light-dark(#2f6fd6,#7aa7f5);
+--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdecea,#3a1a1f);--mid:light-dark(#8a5a00,#f2c46b);--midbg:light-dark(#fff3d6,#3a2e12);--ok:light-dark(#1d7a46,#7fd8a4);--okbg:light-dark(#e3f5ea,#163322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{background:linear-gradient(160deg,var(--brand),var(--brand2));color:#fff;padding:22px max(5vw,16px) 26px}
+.top .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;max-width:760px;margin:0 auto}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{margin:0;opacity:.9;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:99px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#fff;font-weight:700;padding:8px 12px;border-radius:99px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--brand)}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px)}
+.intro{margin:18px 2px 14px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 6px;text-align:center;cursor:pointer;min-height:56px}
+.tab b{display:block;font-size:16px}.tab small{color:var(--soft);font-size:13px}
+.tab[aria-selected=true]{border-color:var(--c);box-shadow:inset 0 -4px 0 var(--c)}
+.legend{font-size:14px;color:var(--soft);margin:6px 2px 10px}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px;cursor:pointer;min-height:64px}
+.slot[aria-pressed=true]{border-color:var(--accent);border-left-color:var(--c);background:light-dark(#fff5f8,#2a1d33)}
+.t1{font-size:22px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t2{font-size:14px;color:var(--soft);white-space:nowrap}
+.what{font-weight:600;font-size:15px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pp{background:light-dark(#ece9fb,#2c2a52);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:15px;font-weight:600;overflow-wrap:anywhere}.pp i{font-style:normal;font-weight:600;font-size:12px;border-radius:99px;padding:1px 7px;margin-left:2px;color:#fff;background:var(--cc)}.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 12px;font-size:13px}.keys span{color:#fff;border-radius:99px;padding:3px 10px;font-weight:600;background:var(--cc)}.keys .kx{background:rgba(255,255,255,.25);color:#fff;border:0;border-radius:99px;width:22px;height:22px;min-height:0;padding:0;margin-left:4px;font-size:12px;cursor:pointer;line-height:22px}.keys form{display:flex;gap:6px;flex-basis:100%}.keys input{flex:1;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}.keys button{min-height:44px;border:0;border-radius:10px;padding:0 14px;font-weight:700;background:var(--accent);color:#fff;cursor:pointer}.empty{font-size:14px;color:var(--bad);font-style:italic}.what{display:block}
+.cnt{font-size:13px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.c0{color:var(--bad);background:var(--badbg)}.c1{color:var(--mid);background:var(--midbg)}.c2{color:var(--ok);background:var(--okbg)}
+.tick{display:block;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);margin:6px 0 0 auto;text-align:center;line-height:22px;font-weight:800}
+.slot[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:24px;margin:34px 2px 12px;line-height:1.1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.people{display:grid;gap:8px}
+.person{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.person .n{font-weight:700}.when{display:block;font-size:15px;font-variant-numeric:tabular-nums;margin-top:2px}.when b{display:inline-block;min-width:3.6em}.person{border-bottom:1px solid var(--line);padding-bottom:10px}.person:last-child{border:0;padding:0}.person .m{font-size:14px;color:var(--soft)}
+.adm{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.adm select,.adm button{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 8px;font-size:14px;cursor:pointer}
+.info{display:grid;gap:10px}
+.info details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.info summary{font-weight:700;padding:10px 0;cursor:pointer;min-height:44px}
+.info p,.info ul{margin:0 0 12px}.info li{margin:4px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:12px max(4vw,12px) calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.btn{border:0;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(10,8,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.panel h3{margin:0 0 12px;font-size:22px}
+.field{margin-bottom:14px}.field label{display:block;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.hint{font-size:13px;color:var(--soft);margin-top:4px}
+.picked{font-size:14px;background:var(--bg);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.picked li{margin:2px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{flex:1 1 180px}
+.msg{margin-top:12px;font-weight:600}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.note{font-size:14px;color:var(--soft);margin:10px 2px}
+@media (prefers-reduced-motion:no-preference){.slot{transition:background .15s,border-color .15s}.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+@media(max-width:420px){.slot{grid-template-columns:62px minmax(0,1fr) auto;gap:10px;padding:10px}.t1{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="row">
+  <div>
+    <h1 id="t-title">Booth volunteers</h1>
+    <p class="sub" id="t-sub">Cloud Native AI Summit · CNIT Forest, Paris · Dec 1–3, 2026</p>
+    <div class="chips"><span class="chip">Women in Big Data Paris</span><span class="chip">Merge Forward</span></div>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-fr" aria-pressed="false">FR</button></div>
+</div></header>
+<main>
+  <p class="intro" id="t-intro"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="legend" id="t-legend"></p>
+  <div class="keys" id="keys"></div>
+  <div class="slots" id="slots"></div>
+  <p class="note" id="status"></p>
+  <h2 id="t-team">Who's in</h2>
+  <div class="card people" id="people"></div>
+  <h2 id="t-info">Practical info</h2>
+  <div class="info" id="info"></div>
+</main>
+<footer style="text-align:center;font-size:13px;color:var(--soft);padding:28px 12px 8px">Kubooth · volunteer shifts for community booths</footer>
+<div class="bar" id="bar" hidden><div class="in"><span id="bar-txt"></span><span class="acts" style="flex:none"><button class="btn ghost" id="b-clear"></button><button class="btn" id="b-next"></button></span></div></div>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="f-h">
+  <h3 id="f-h"></h3>
+  <ul class="picked" id="f-picked"></ul>
+  <form id="form" novalidate>
+    <div class="field"><label for="f-name" id="t-name"></label><input id="f-name" autocomplete="name" required></div>
+    <div class="field"><label for="f-com" id="t-com"></label><select id="f-com"></select></div>
+    <div class="field" id="f-otherwrap" hidden><label for="f-other" id="t-otherq"></label><input id="f-other" autocomplete="off"></div>
+    <div class="field"><label for="f-mail" id="t-mail"></label><input id="f-mail" type="email" autocomplete="email" inputmode="email"><div class="hint" id="t-mailhint"></div></div>
+    <div class="field"><label for="f-note" id="t-note"></label><input id="f-note"></div>
+    <div class="acts" id="f-acts"></div>
+    <div class="msg" id="f-msg" role="status"></div>
+  </form>
+</div></div>
+<script>
+{
+const DAYS=[{id:"d1",en:"Tue, Dec 1",fr:"Mar. 1er déc.",sen:"Tue 1",sfr:"Mar 1",c:"var(--d1)"},{id:"d2",en:"Wed, Dec 2",fr:"Mer. 2 déc.",sen:"Wed 2",sfr:"Mer 2",c:"var(--d2)"},{id:"d3",en:"Thu, Dec 3",fr:"Jeu. 3 déc.",sen:"Thu 3",sfr:"Jeu 3",c:"var(--d3)"}];
+const BASE=[["08:00","09:30","doors"],["09:30","11:00",""],["11:00","12:30",""],["12:30","14:00","lunch"],["14:00","15:30",""],["15:30","17:00",""],["17:00","18:00","close"]];
+const SLOTS=[];
+DAYS.forEach((d,i)=>{(i===0?[["07:30","08:00","setup"]].concat(BASE):BASE).forEach(t=>SLOTS.push({id:d.id+"_"+t[0].replace(":",""),day:d.id,from:t[0],to:t[1],tag:t[2]}))});
+const TARGET={setup:1,doors:3,lunch:3,close:2,"":2};
+const T={
+en:{intro:"Tap the slots when you can be at our table, then add your name. The roster updates live for everyone.",legend:"★ Busy times: more hands needed. Slots are 1h30 so nobody gets stuck all day.",
+setup:"Setup — install the table",doors:"★ Doors open · busy",lunch:"★ Lunch break · busy",close:"Wrap-up & pack",open:"At the booth",
+nobody:"Nobody yet",need:n=>"need "+n,full:n=>"✓ "+n+" on",covered:(a,b)=>a+"/"+b+" covered",sel:n=>n+(n>1?" slots":" slot")+" picked",next:"Next",clear:"Clear",
+fh:"Your details",otherq:"Which community?",addcom:"Add a community (e.g. Cloud Native Paris)",name:"First name",com:"Community",both:"Both (WiBD + MF)",other:"Other",mail:"Email (for your badge)",mailhint:"Optional. Only Ahlem sees it — she needs it to request your badge.",note:"Note (optional)",
+save:"Save my slots",saving:"Saving…",saved:"Thanks! You're on the roster.",back:"Back",
+cannot:"Your browser can't add you to the roster directly. Send your choice to Ahlem and she'll add you.",wa:"Send via WhatsApp",copy:"Copy message",copied:"Copied — paste it to Ahlem.",needname:"Please add your name.",
+team:"Who's in",none:"No one has signed up yet — be the first!",slotsN:n=>n+(n>1?" slots":" slot"),remove:"Remove",sure:"Sure?",
+badge:{todo:"Badge: to request",sent:"Badge: sent",ok:"Badge OK"},loading:"Loading the roster…",late:"The roster can't be reached right now — try again in a minute.",err:"Couldn't save — please try again.",
+info:"Practical info",
+msg:(n,c,m,note,l)=>"Hi Ahlem! I'd like to help at the WiBD / Merge Forward booth (Cloud Native AI Summit).\nName: "+n+"\nCommunity: "+c+(m?"\nEmail (badge): "+m:"")+(note?"\nNote: "+note:"")+"\nMy slots:\n"+l},
+fr:{intro:"Touche les créneaux où tu peux être sur notre table, puis ajoute ton prénom. Le planning se met à jour en direct pour tout le monde.",legend:"★ Heures de pointe : il faut plus de monde. Créneaux d'1h30, personne ne reste bloqué toute la journée.",
+setup:"Installation de la table",doors:"★ Ouverture · affluence",lunch:"★ Pause déjeuner · affluence",close:"Fin & rangement",open:"Sur le stand",
+nobody:"Personne pour l'instant",need:n=>"manque "+n,full:n=>"✓ "+n+" inscrit"+(n>1?"s":""),covered:(a,b)=>a+"/"+b+" couverts",sel:n=>n+(n>1?" créneaux choisis":" créneau choisi"),next:"Suivant",clear:"Effacer",
+fh:"Tes infos",otherq:"Quelle communauté ?",addcom:"Ajouter une communauté (ex. Cloud Native Paris)",name:"Prénom",com:"Communauté",both:"Les deux (WiBD + MF)",other:"Autre",mail:"Email (pour ton badge)",mailhint:"Facultatif. Seule Ahlem le voit — il lui faut pour demander ton badge.",note:"Remarque (facultatif)",
+save:"Enregistrer mes créneaux",saving:"Enregistrement…",saved:"Merci ! Tu es dans le planning.",back:"Retour",
+cannot:"Ton navigateur ne peut pas t'ajouter directement. Envoie ton choix à Ahlem, elle t'ajoutera.",wa:"Envoyer par WhatsApp",copy:"Copier le message",copied:"Copié — colle-le à Ahlem.",needname:"Ajoute ton prénom.",
+team:"Qui participe",none:"Personne ne s'est encore inscrit — sois la première !",slotsN:n=>n+(n>1?" créneaux":" créneau"),remove:"Retirer",sure:"Sûre ?",
+badge:{todo:"Badge : à demander",sent:"Badge : envoyé",ok:"Badge OK"},loading:"Chargement du planning…",late:"Le planning est injoignable pour l'instant — réessaie dans une minute.",err:"Enregistrement impossible — réessaie.",
+info:"Infos pratiques",
+msg:(n,c,m,note,l)=>"Bonjour Ahlem ! Je veux bien aider sur le stand WiBD / Merge Forward (Cloud Native AI Summit).\nNom : "+n+"\nCommunauté : "+c+(m?"\nEmail (badge) : "+m:"")+(note?"\nRemarque : "+note:"")+"\nMes créneaux :\n"+l}};
+const INFO={
+en:[["Where","<p><b>CNIT Forest</b>, 2 Place de la Défense, 92092 Puteaux (Paris La Défense).</p><p>Getting there: RER A, Metro line 1 or Tram T2, stop <b>La Défense</b>.</p>"],
+["Hours","<ul><li>Doors open at <b>8:00</b> each day.</li><li>Dec 1: setup from 7:30.</li><li>Closing time: to be confirmed by the organizers.</li></ul>"],
+["Our space","<p>A <b>shared community table</b> for Women in Big Data Paris and Merge Forward (CNCF). On the table: the Merge Forward roll-up and stickers for both communities.</p>"],
+["Ticket & badge","<p>Entry isn't free, but our partnership gives volunteers a <b>free ticket</b>: Ahlem sends you the link. Add your email when you sign up so she can request your badge.</p>"],
+["At the booth","<ul><li>Arrive 10–15 min before your slot.</li><li>Stand in front of the table, smile, say hello first.</li><li>Explain both communities in one sentence each, then hand out stickers.</li><li>Invite people to join: LinkedIn / meetups.</li><li>Keep the table tidy, and tell the next person what happened.</li></ul>"],
+["Contact","<p><b>Ahlem</b> coordinates the booth — message her for any question or change.</p>"]],
+fr:[["Où","<p><b>CNIT Forest</b>, 2 Place de la Défense, 92092 Puteaux (Paris La Défense).</p><p>Accès : RER A, métro 1 ou tram T2, arrêt <b>La Défense</b>.</p>"],
+["Horaires","<ul><li>Ouverture des portes à <b>8h</b> chaque jour.</li><li>1er déc. : installation dès 7h30.</li><li>Heure de fermeture : à confirmer par les organisateurs.</li></ul>"],
+["Notre espace","<p>Une <b>table communautaire partagée</b> entre Women in Big Data Paris et Merge Forward (CNCF). Sur la table : le roll-up Merge Forward et les stickers des deux communautés.</p>"],
+["Billet & badge","<p>L'entrée est payante, mais notre partenariat donne un <b>billet gratuit</b> aux bénévoles : Ahlem t'envoie le lien. Indique ton email à l'inscription pour qu'elle demande ton badge.</p>"],
+["Sur le stand","<ul><li>Arrive 10–15 min avant ton créneau.</li><li>Tiens-toi devant la table, souris, dis bonjour en premier.</li><li>Présente chaque communauté en une phrase, puis donne des stickers.</li><li>Invite les gens à nous rejoindre : LinkedIn / meetups.</li><li>Garde la table rangée et fais le point avec la personne suivante.</li></ul>"],
+["Contact","<p><b>Ahlem</b> coordonne le stand — écris-lui pour toute question ou changement.</p>"]]};
+const COMS=[["wibd","Women in Big Data Paris"],["mf","Merge Forward"],["both",null]];
+const PAL=["#0f8b8d","#c8661a","#2f6fd6","#5f8a1c","#8e44ad","#a0522d","#00838f","#b8860b","#d81b60"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={lang:"en",day:"d1",sel:new Set(),entries:[],contacts:{},extra:[],admin:false,ready:false,late:false,confirm:null,mine:{},adminTok:""};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+{const q=new URLSearchParams(location.search).get("admin");if(q){store.set("bv-admin",q);history.replaceState(null,"",location.pathname)}S.adminTok=store.get("bv-admin")||"";try{S.mine=JSON.parse(store.get("bv-mine")||"{}")||{}}catch(e){S.mine={}}}
+async function api(method,url,body,extra){const h={"Content-Type":"application/json"};if(S.adminTok)h["X-Admin-Token"]=S.adminTok;Object.assign(h,extra||{});const r=await fetch(url,{method,headers:h,body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(){try{const st=await api("GET","/api/state");S.entries=(st.entries||[]).map(e=>Object.assign({_id:e.id},e));S.extra=st.communities||[];S.admin=!!st.admin;S.contacts=st.contacts||{};S.ready=true;S.late=false;$("status").textContent=""}catch(e){if(!S.ready){S.late=true;$("status").textContent=t().late}}renderKeys();renderComs();renderTabs();renderSlots();renderPeople()}
+try{S.lang=store.get("bv-lang")||((navigator.language||"").startsWith("fr")?"fr":"en")}catch(e){S.lang=(navigator.language||"").startsWith("fr")?"fr":"en"}
+const t=()=>T[S.lang];
+const dayName=id=>{const d=DAYS.find(x=>x.id===id);return d[S.lang]};
+const slotLabel=s=>dayName(s.day)+" · "+s.from+"–"+s.to;
+const comName=k=>{const c=COMS.find(x=>x[0]===k);return c?(c[1]||t()[k]):(k==="other"||!k?t().other:String(k))};
+const customs=()=>{const set=[];const add=n=>{n=String(n||"").trim();if(n&&!["wibd","mf","both","other"].includes(n)&&!set.some(x=>x.toLowerCase()===n.toLowerCase()))set.push(n)};(S.extra||[]).forEach(add);S.entries.forEach(e=>add(e.community));return set};
+const comColor=k=>{if(k==="wibd")return"#c2185b";if(k==="mf")return"#43439d";if(k==="both")return"linear-gradient(90deg,#c2185b,#43439d)";if(!k||k==="other")return"#777";const i=customs().findIndex(x=>x.toLowerCase()===String(k).toLowerCase());return PAL[(i<0?0:i)%PAL.length]};
+const comShort=k=>k==="wibd"?"Women in Big Data":k==="mf"?"Merge Forward":k==="both"?"WiBD + MF":(k&&k!=="other"?String(k):t().other);
+const whoOn=id=>S.entries.filter(e=>Array.isArray(e.slots)&&e.slots.includes(id));
+function cls(n,tg){return n===0?"c0":n<tg?"c1":"c2"}
+function renderTabs(){
+  $("tabs").innerHTML=DAYS.map(d=>{const ss=SLOTS.filter(s=>s.day===d.id);const ok=ss.filter(s=>whoOn(s.id).length>=TARGET[s.tag]).length;
+    return '<button class="tab" role="tab" style="--c:'+d.c+'" aria-selected="'+(S.day===d.id)+'" data-day="'+d.id+'"><b>'+esc(d[S.lang])+'</b><small>'+esc(t().covered(ok,ss.length))+'</small></button>'}).join("");
+}
+function renderSlots(){
+  const d=DAYS.find(x=>x.id===S.day);
+  $("slots").innerHTML=SLOTS.filter(s=>s.day===S.day).map(s=>{const w=whoOn(s.id),tg=TARGET[s.tag],on=S.sel.has(s.id);
+    const names=w.length?w.map(e=>{return '<span class="pp" style="--cc:'+comColor(e.community)+'">'+esc(e.name)+' <i>'+esc(comShort(e.community))+'</i></span>'}).join(""):'<span class="empty">'+esc(t().nobody)+'</span>';
+    return '<button class="slot" style="--c:'+d.c+'" aria-pressed="'+on+'" data-slot="'+s.id+'"><span><span class="t1">'+s.from+'</span><br><span class="t2">→ '+s.to+'</span></span><span><span class="what">'+esc(t()[s.tag||"open"])+'</span><span class="who">'+names+'</span></span><span><span class="cnt '+cls(w.length,tg)+'">'+esc(w.length>=tg?t().full(w.length):t().need(tg-w.length))+'</span><span class="tick" aria-hidden="true">'+(on?"✓":"")+'</span></span></button>'}).join("");
+}
+function renderPeople(){
+  if(!S.entries.length){$("people").innerHTML='<div class="m">'+esc(S.ready?t().none:(S.late?t().late:t().loading))+'</div>';return}
+  $("people").innerHTML=S.entries.map(e=>{const n=Array.isArray(e.slots)?e.slots.length:0;const mine=SLOTS.filter(s=>(e.slots||[]).includes(s.id));const days=DAYS.map(d=>{const ts=mine.filter(s=>s.day===d.id);return ts.length?'<span class="when"><b>'+esc(d[S.lang==="fr"?"sfr":"sen"])+'</b> '+ts.map(s=>s.from+'–'+s.to).join(', ')+'</span>':''}).join('');
+    let adm="";if(!S.admin&&S.mine[e._id]){adm='<span class="adm"><button type="button" data-del="'+esc(e._id)+'">'+esc(S.confirm===e._id?t().sure:t().remove)+'</button></span>'}if(S.admin){const b=e.badge||"todo";const mail=S.contacts[e._id];
+      adm='<span class="adm">'+(mail?'<span class="m">'+esc(mail)+'</span>':'')+'<select data-badge="'+esc(e._id)+'" aria-label="Badge">'+["todo","sent","ok"].map(k=>'<option value="'+k+'"'+(k===b?" selected":"")+'>'+esc(t().badge[k])+'</option>').join("")+'</select><button type="button" data-del="'+esc(e._id)+'">'+esc(S.confirm===e._id?t().sure:t().remove)+'</button></span>'}
+    return '<div class="person"><span><span class="n">'+esc(e.name)+'</span> <span class="m">· '+esc(comName(e.community))+' · '+esc(t().slotsN(n))+(e.note?' · '+esc(e.note):'')+'</span>'+days+'</span>'+adm+'</div>'}).join("");
+}
+function renderInfo(){$("info").innerHTML=INFO[S.lang].map((x,i)=>'<details'+(i<2?" open":"")+'><summary>'+x[0]+'</summary>'+x[1]+'</details>').join("")}
+function renderBar(){const n=S.sel.size;$("bar").hidden=!n;$("bar-txt").textContent=t().sel(n);$("b-next").textContent=t().next;$("b-clear").textContent=t().clear}
+function renderStatic(){
+  document.documentElement.lang=S.lang;
+  $("t-title").textContent=S.lang==="fr"?"Bénévoles du stand":"Booth volunteers";
+  $("t-sub").textContent=S.lang==="fr"?"Cloud Native AI Summit · CNIT Forest, Paris · 1–3 déc. 2026":"Cloud Native AI Summit · CNIT Forest, Paris · Dec 1–3, 2026";
+  $("t-intro").textContent=t().intro;$("t-otherq").textContent=t().otherq;$("t-legend").textContent=t().legend;$("t-team").textContent=t().team;$("t-info").textContent=t().info;
+  $("l-en").setAttribute("aria-pressed",S.lang==="en");$("l-fr").setAttribute("aria-pressed",S.lang==="fr");
+  $("f-h").textContent=t().fh;$("t-name").textContent=t().name;$("t-com").textContent=t().com;$("t-mail").textContent=t().mail;$("t-mailhint").textContent=t().mailhint;$("t-note").textContent=t().note;
+  renderComs();
+}
+function renderAll(){renderStatic();renderKeys();renderTabs();renderSlots();renderPeople();renderInfo();renderBar();renderForm()}
+function pickedList(){return SLOTS.filter(s=>S.sel.has(s.id))}
+function renderComs(){const cur=$("f-com").value||"wibd";$("f-com").innerHTML=COMS.map(c=>'<option value="'+c[0]+'">'+esc(c[1]||t()[c[0]])+'</option>').join("")+customs().map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("")+'<option value="other">'+esc(t().other)+'…</option>';$("f-com").value=cur;if($("f-com").value!==cur)$("f-com").value="wibd";$("f-otherwrap").hidden=$("f-com").value!=="other"}
+function renderKeys(){const list=[["wibd","Women in Big Data"],["mf","Merge Forward"],["both","WiBD + MF"]].concat(customs().map(n=>[n,n]));
+  const own=n=>S.admin&&(S.extra||[]).some(c=>c.toLowerCase()===String(n).toLowerCase());
+  $("keys").innerHTML=list.map(x=>'<span style="--cc:'+comColor(x[0])+'">'+esc(x[1])+(own(x[0])?' <button type="button" class="kx" data-delcom="'+esc(x[0])+'">✕</button>':'')+'</span>').join("")+(S.admin?'<form id="k-form"><input id="k-in" placeholder="'+esc(t().addcom)+'" maxlength="60"><button>+</button></form>':'')}
+function formVals(){const c=$("f-com").value;const o=$("f-other").value.trim();return{name:$("f-name").value.trim(),com:c==="other"?(o||"other"):c,mail:$("f-mail").value.trim(),note:$("f-note").value.trim()}}
+function renderForm(){
+  $("f-picked").innerHTML=pickedList().map(s=>'<li>'+esc(slotLabel(s))+'</li>').join("");
+  $("f-acts").innerHTML='<button type="button" class="btn ghost" id="f-back">'+esc(t().back)+'</button><button type="submit" class="btn">'+esc(t().save)+'</button>';
+}
+function showMsg(x,k){$("f-msg").textContent=x;$("f-msg").className="msg"+(k?" "+k:"")}
+function openSheet(){showMsg("");renderForm();$("sheet").hidden=false;setTimeout(()=>$("f-name").focus(),50)}
+function closeSheet(){$("sheet").hidden=true}
+$("l-en").addEventListener("click",()=>{S.lang="en";try{localStorage.setItem("bv-lang","en")}catch(e){}renderAll()});
+$("l-fr").addEventListener("click",()=>{S.lang="fr";try{localStorage.setItem("bv-lang","fr")}catch(e){}renderAll()});
+$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[data-day]");if(!b)return;S.day=b.dataset.day;renderTabs();renderSlots()});
+$("slots").addEventListener("click",ev=>{const b=ev.target.closest("[data-slot]");if(!b)return;const id=b.dataset.slot;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);renderSlots();renderBar()});
+$("b-clear").addEventListener("click",()=>{S.sel.clear();renderSlots();renderBar()});
+$("b-next").addEventListener("click",openSheet);
+$("f-com").addEventListener("change",()=>{$("f-otherwrap").hidden=$("f-com").value!=="other"});
+$("keys").addEventListener("click",async ev=>{const b=ev.target.closest("[data-delcom]");if(!b)return;try{await api("DELETE","/api/communities/"+encodeURIComponent(b.dataset.delcom))}catch(e){}load()});
+$("keys").addEventListener("submit",async ev=>{ev.preventDefault();const v=$("k-in").value.trim().slice(0,60);if(!v)return;try{await api("POST","/api/communities",{name:v})}catch(e){}load()});
+$("sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet"||ev.target.id==="f-back")closeSheet()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+$("form").addEventListener("submit",async ev=>{ev.preventDefault();const f=formVals();if(!f.name){showMsg(t().needname,"err");return}
+  showMsg(t().saving);
+  try{const r=await api("POST","/api/entries",{name:f.name,community:f.com,slots:[...S.sel],note:f.note,email:f.mail});S.mine[r.id]=r.editToken;store.set("bv-mine",JSON.stringify(S.mine))}
+  catch(e){showMsg(t().err,"err");return}
+  S.sel.clear();renderBar();$("form").reset();showMsg(t().saved,"ok");await load();setTimeout(closeSheet,1600)});
+$("people").addEventListener("change",async ev=>{const s=ev.target.closest("[data-badge]");if(!s)return;try{await api("PATCH","/api/entries/"+encodeURIComponent(s.dataset.badge),{badge:s.value})}catch(e){}load()});
+$("people").addEventListener("click",async ev=>{const b=ev.target.closest("[data-del]");if(!b)return;const id=b.dataset.del;
+  if(S.confirm!==id){S.confirm=id;renderPeople();return}S.confirm=null;
+  try{await api("DELETE","/api/entries/"+encodeURIComponent(id),null,S.mine[id]?{"X-Edit-Token":S.mine[id]}:{});delete S.mine[id];store.set("bv-mine",JSON.stringify(S.mine))}catch(e){}load()});
+renderAll();
+load();setInterval(()=>{if(!document.hidden)load()},8000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>

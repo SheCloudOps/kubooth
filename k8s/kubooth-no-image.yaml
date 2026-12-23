@@ -1,0 +1,81 @@
+# Kubernetes deployment with NO image to build: the code is mounted from a ConfigMap.
+# First (once the namespace exists): kubectl -n kubooth create configmap kubooth-app --from-file=server.js --from-file=index.html=public/index.html
+# Before applying, set your own token and domain.
+# Prerequisites: ingress-nginx and cert-manager with a ClusterIssuer named "letsencrypt".
+apiVersion: v1
+kind: Namespace
+metadata: { name: kubooth }
+---
+apiVersion: v1
+kind: Secret
+metadata: { name: kukubooth-admin, namespace: kubooth }
+type: Opaque
+stringData:
+  ADMIN_TOKEN: CHANGE-ME-long-random-token   # openssl rand -base64 24
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: kubooth-data, namespace: kubooth }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: kubooth, namespace: kubooth }
+spec:
+  replicas: 1              # single pod: data is stored in a file
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: kubooth } }
+  template:
+    metadata: { labels: { app: kubooth } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000 }
+      containers:
+        - name: kubooth
+          image: node:22-alpine
+          workingDir: /app
+          command: ["node", "server.js"]
+          env: [{ name: DATA_DIR, value: /data }, { name: PORT, value: "8080" }]
+          ports: [{ containerPort: 8080 }]
+          envFrom: [{ secretRef: { name: kukubooth-admin } }]
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: app, mountPath: /app/server.js, subPath: server.js }
+            - { name: app, mountPath: /app/public/index.html, subPath: index.html }
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 } }
+          livenessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 30 }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: kubooth-data }
+        - name: app
+          configMap: { name: kubooth-app }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: kubooth, namespace: kubooth }
+spec:
+  selector: { app: kubooth }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kubooth
+  namespace: kubooth
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: [booth.example.com], secretName: kubooth-tls }]
+  rules:
+    - host: booth.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: kubooth, port: { number: 80 } } }
